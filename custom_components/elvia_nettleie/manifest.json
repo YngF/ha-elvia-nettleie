@@ -1,6 +1,10 @@
 {
   "domain": "elvia_nettleie",
   "name": "Elvia Nettleie",
+  "categories": [
+    "energy.energy_prices",
+    "energy.meters_monitoring"
+  ],
   "codeowners": [
     "@YngF"
   ],
