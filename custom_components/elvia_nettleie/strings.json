@@ -1,0 +1,114 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Elvia nettleie",
+        "description": "Abonnementsnøkkelen hentes fra developers.elvia.no. Token-et er en JWT fra Elvias innlogging og gjelder i fem år. Målepunkt-ID-en står på nettleiefakturaen og er ikke en nøkkel.",
+        "data": {
+          "api_key": "Abonnementsnøkkel for nettleie (X-API-Key)",
+          "metering_point_id": "Målepunkt-ID",
+          "token": "Token for målerverdier (Bearer JWT)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Nøkkelen eller token-et ble avvist. Nøkkelen er abonnementsnøkkelen fra Elvia-portalen, ikke målepunkt-ID-en.",
+      "cannot_connect": "Fikk ikke svar fra Elvia."
+    },
+    "abort": {
+      "already_configured": "Dette målepunktet er satt opp allerede."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Innstillinger",
+        "description": "Strømstøtte og Norgespris regnes ut fra spotprisen, som Elvia ikke oppgir. Velg en sensor som gir spotprisen i øre/kWh eller kr/kWh.",
+        "data": {
+          "scheme": "Strømavtale",
+          "price_entity": "Sensor for spotpris",
+          "norgespris_rate": "Norgespris",
+          "support_threshold": "Terskel for strømstøtte (eks. mva)",
+          "price_area": "Prisområde for spotpris"
+        }
+      }
+    }
+  },
+  "selector": {
+    "scheme": {
+      "options": {
+        "norgespris": "Norgespris (fast pris)",
+        "spot": "Spotpris med strømstøtte"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "energiledd_naa": {
+        "name": "Energiledd nå"
+      },
+      "energiledd_uten_mva": {
+        "name": "Energiledd uten mva"
+      },
+      "energiledd_neste_time": {
+        "name": "Energiledd neste time"
+      },
+      "energiledd_nivaa": {
+        "name": "Energiledd nivå"
+      },
+      "kapasitetsledd_trinn": {
+        "name": "Kapasitetsledd trinn"
+      },
+      "kapasitetsledd_maaned": {
+        "name": "Kapasitetsledd per måned"
+      },
+      "kapasitetsledd_time": {
+        "name": "Kapasitetsledd per time"
+      },
+      "kapasitetsledd_margin": {
+        "name": "Margin til neste trinn"
+      },
+      "snitt_makstimer": {
+        "name": "Snitt maksimaltimer"
+      },
+      "makstime_1": {
+        "name": "Maksimaltime 1"
+      },
+      "makstime_2": {
+        "name": "Maksimaltime 2"
+      },
+      "makstime_3": {
+        "name": "Maksimaltime 3"
+      },
+      "forbruk_siste_time": {
+        "name": "Forbruk siste time"
+      },
+      "forbruk_i_dag": {
+        "name": "Forbruk i dag"
+      },
+      "token_utloper_om": {
+        "name": "Token utløper om"
+      },
+      "norgespris_justering": {
+        "name": "Norgespris justering"
+      },
+      "stromstotte_alternativ": {
+        "name": "Strømstøtte alternativ"
+      },
+      "norgespris_fordel": {
+        "name": "Norgespris fordel"
+      },
+      "norgespris_bindingstid": {
+        "name": "Norgespris bindingstid"
+      },
+      "norgespris_korreksjon": {
+        "name": "Norgespris korreksjon"
+      }
+    },
+    "binary_sensor": {
+      "datafeil": {
+        "name": "Datafeil"
+      }
+    }
+  }
+}
