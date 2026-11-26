@@ -1,0 +1,45 @@
+name: Validate
+
+# Two independent checks, because they catch different things:
+#
+#   hassfest — Home Assistant's own manifest validator. Catches a malformed
+#              manifest.json, a bad iot_class, a missing version, requirements
+#              that do not resolve.
+#   HACS     — the Marketplace/HACS repository validator. Catches what the
+#              default-store review would catch: repository structure, the
+#              hacs.json, topics, description, releases.
+#
+# The schedule matters more than it looks. Both validators move with Home
+# Assistant releases, so a repository that passed in March can fail in June
+# without a single commit. A daily run turns that from "a stranger opens an
+# issue" into "an email on the morning it breaks".
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+jobs:
+  hassfest:
+    name: hassfest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    name: HACS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hacs/action@main
+        with:
+          category: integration
+          # REMOVE THIS LINE once the icon is accepted into
+          # home-assistant/brands. Until then the brands check fails, because
+          # the domain `elvia_nettleie` genuinely is not in that repository
+          # yet — so this is ignoring a true finding, not a false one, and
+          # leaving it here after the icon lands would hide a real failure.
+          ignore: brands
