@@ -1,15 +1,15 @@
 {
   "domain": "elvia_nettleie",
   "name": "Elvia Nettleie",
-  "version": "1.0.0",
-  "documentation": "https://github.com/YngF/ha-elvia-nettleie",
-  "issue_tracker": "https://github.com/YngF/ha-elvia-nettleie/issues",
   "codeowners": [
     "@YngF"
   ],
   "config_flow": true,
-  "iot_class": "cloud_polling",
+  "dependencies": [],
+  "documentation": "https://github.com/YngF/ha-elvia-nettleie",
   "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/YngF/ha-elvia-nettleie/issues",
   "requirements": [],
-  "dependencies": []
+  "version": "1.0.0"
 }
