@@ -37,9 +37,3 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          # REMOVE THIS LINE once the icon is accepted into
-          # home-assistant/brands. Until then the brands check fails, because
-          # the domain `elvia_nettleie` genuinely is not in that repository
-          # yet — so this is ignoring a true finding, not a false one, and
-          # leaving it here after the icon lands would hide a real failure.
-          ignore: brands
