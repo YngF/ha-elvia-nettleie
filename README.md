@@ -48,8 +48,14 @@ The current-rate sensor carries the whole day's prices as attributes
 
 ## Installation
 
-**Marketplace / HACS** — add this repository as a custom repository with
-category *Integration*, install, then restart Home Assistant.
+**Search for it.** In Home Assistant 2026.11 and newer, go to
+*Settings → Marketplace* and search for **Elvia Nettleie**. On older versions
+the same list is in HACS. Install it, then restart Home Assistant.
+
+**As a custom repository**, if it does not come up in search — a newly
+accepted repository only appears after the catalogue's next scheduled scan.
+Add `YngF/ha-elvia-nettleie` with category *Integration*, install, then
+restart.
 
 **Manually** — copy `custom_components/elvia_nettleie/` into your Home
 Assistant `config/custom_components/` directory and restart.
