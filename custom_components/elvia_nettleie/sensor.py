@@ -377,7 +377,15 @@ SENSORS: tuple[ElviaSensorDescription, ...] = (
         key="makstime_1",
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
         device_class=SensorDeviceClass.ENERGY,
-        state_class=SensorStateClass.MEASUREMENT,
+        # Ingen state_class med vilje. HA avviser MEASUREMENT sammen med
+        # device_class ENERGY og godtar bare TOTAL/TOTAL_INCREASING, men begge
+        # betyr "maalerstand som akkumulerer". Disse er ikke maalere: makstime_N
+        # er N-te element i manedens makstimeliste (det kan bli fortrengt og
+        # endre seg), og forbruk_siste_time er en enkelt times verdi. A sette
+        # en total-klasse for a bli kvitt advarselen ville gitt statistikk som
+        # tolker hver endring som forbruk. Uten state_class er de rene
+        # avlesninger, som er det de er. forbruk_i_dag like under er en ekte
+        # akkumulering og har derfor TOTAL.
         suggested_display_precision=3,
         icon="mdi:numeric-1-circle",
         value_fn=_maxhour_n(0),
@@ -387,7 +395,7 @@ SENSORS: tuple[ElviaSensorDescription, ...] = (
         key="makstime_2",
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
         device_class=SensorDeviceClass.ENERGY,
-        state_class=SensorStateClass.MEASUREMENT,
+        # Ingen state_class, av samme grunn som makstime_1 over.
         suggested_display_precision=3,
         icon="mdi:numeric-2-circle",
         value_fn=_maxhour_n(1),
@@ -397,7 +405,7 @@ SENSORS: tuple[ElviaSensorDescription, ...] = (
         key="makstime_3",
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
         device_class=SensorDeviceClass.ENERGY,
-        state_class=SensorStateClass.MEASUREMENT,
+        # Ingen state_class, av samme grunn som makstime_1 over.
         suggested_display_precision=3,
         icon="mdi:numeric-3-circle",
         value_fn=_maxhour_n(2),
@@ -407,7 +415,7 @@ SENSORS: tuple[ElviaSensorDescription, ...] = (
         key="forbruk_siste_time",
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
         device_class=SensorDeviceClass.ENERGY,
-        state_class=SensorStateClass.MEASUREMENT,
+        # Ingen state_class, av samme grunn som makstime_1 over.
         suggested_display_precision=3,
         icon="mdi:counter",
         value_fn=_consumption_latest,
